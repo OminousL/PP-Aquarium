@@ -369,6 +369,28 @@
                     </ul>
                 </div>
 
+        <!-- Coolwater Zone Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Coolwater Zone</h2>
+                            <span id="coolwater-counter" class="counter">0/0</span>
+                        </div>
+                        <div class="controls">
+                            <button class="btn-outline" onclick="showResetModal('coolwater')">Reset Progress</button>
+                        </div>
+                    </div>
+        
+                    <form class="add-task-form" onsubmit="handleAddTask(event, 'coolwater')">
+                        <input type="text" id="coolwater-input" placeholder="Add creature..." required>
+                        <button type="submit" class="btn-primary">Add</button>
+                    </form>
+        
+                    <ul id="coolwater-list" class="task-list">
+                        <!-- Coolwater Creatures injected here -->
+                    </ul>
+                </div>
+
         <!-- Large Freshwater Zone Section -->
                 <div class="section-card">
                     <div class="section-header">
@@ -551,7 +573,8 @@
                 style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 8px;"
             >
                 <option value="coldwater">Coldwater Zone</option>
-                <option value="warmwater">Warmwater Zone</option>
+                <option value="warmwater">Warmwater Zone</option
+                <option value="coolwater">Coolwater Zone</option>
                 <option value="largefreshwater">Large Freshwater Zone</option>
                 <option value="intertidal">Intertidal Zone</option>
                 <option value="coastalreef">Coastal Reef Zone</option>
@@ -588,6 +611,7 @@
         let state = {
             coldwater: [],
             warmwater: [],
+            coolwater: [],
             largefreshwater: [],
             intertidal: [],
             coastalreef: [],
@@ -609,6 +633,7 @@
             "Goldfish",
             "Rainbow Trout",
             "Redmoon Snakehead",
+            "Sockeye Salmon",
             "Yellow Dappled Koi"
         ];
 
@@ -639,6 +664,7 @@
             "Red-Line Torpedo Barb",
             "Red-Spotted Loach",
             "Red-Striped Perch",
+            "Red Tilapia",
             "Rice Fish",
             "Ropefish",
             "Rose Danio",
@@ -648,6 +674,28 @@
             "Spined Loach",
             "White Cloud Minnow",
             "Zebrafish"
+        ];
+
+        // --- Coolwater Zone ---
+        const defaultCoolwater = [
+            "Black Carp",
+            "Blackspotted Pike",
+            "Bluegill",
+            "Burton's Mouthbrooder",
+            "Grass Carp",
+            "Goldfish",
+            "Hooksnout Carp",
+            "Light's Bitterling",
+            "Mosquitofish",
+            "Noodlefish",
+            "Pond Smelt",
+            "Rainbow Shiner",
+            "Redfin Pickerel",
+            "Red-Striped Perch",
+            "Rice Fish",
+            "River Trout",
+            "Sockeye Salmon",
+            "Yellow Dappled Koi"
         ];
 
         // --- Large Freshwater Zone ---
@@ -664,20 +712,33 @@
         // --- Intertidal Zone ---
         const defaultIntertidal = [
             "Argus Spiny Lobster",
+            "Black Crab",
+            "Blue Crab",
+            "Brown Crab",
+            "Bubble-Tip Anemone",
             "Deep-Sea Coral Crab",
             "Fire Urchin",
             "Flat Rock Crab",
             "Heart Cockle",
             "Hermit Crab",
+            "Keeltail Mantis Shrimp",
             "Melo Melo",
+            "Moon Crab",
             "Neptune Lobster",
             "Ornate Rock Lobster",
             "Pearl Oyster",
             "Red Egg Crab",
             "Red Spiny Lobster",
             "Red Spotted Porcelain Crab",
+            "Regal Thorny Oyster",
+            "Royal Cloak Scallop",
+            "Sally Lightfoot Crab",
+            "Scalloped Spiny Lobster",
+            "Sea Pineapple",
             "Sea Urchin",
+            "Spear Lobster",
             "Spiny Blind Lobster",
+            "Three-Spot Swimming Crab",
             "Tiger Prawn",
             "True Lobster",
             "Tuxedo Sea Urchin"
@@ -690,21 +751,30 @@
             "Bay Salmon",
             "Blackspot Tuskfish",
             "Blue Blanquillo",
+            "Bluespotted Ribbontail Ray",
+            "Brown-Marbled Grouper",
             "Cod",
             "Four-Line Wrasse",
             "Golden Pinecone Fish",
             "Golden Threadfin Bream",
+            "Langoustine",
             "Large Yellow Croaker",
             "Leatherjacket Fish",
+            "Milkfish",
             "Red Hind",
+            "Red Stingray",
             "Seagrass Wrasse",
             "Silver Pomfret",
+            "Tiger Prawn",
             "Yellowfin Seabream"
         ];
 
         // --- Coral Zone ---
         const defaultCoral = [
+            "Banded Coral Shrimp",
+            "Barred Spinefoot",
             "Black-Saddled Coral Grouper",
+            "Bluelined Angelfish",
             "Blue Tang",
             "Blue Trim Parrotfish",
             "Canary Wrasse",
@@ -715,18 +785,25 @@
             "Leopard Coral Grouper",
             "Orangeback Fairy-Wrasse",
             "Pink Square Anthias",
+            "Pinktail Triggerfish",
             "Red-Breasted Wrasse",
+            "Red Hind",
             "Regal Tang",
             "Royal Angelfish",
-            "Snowflake Moray",
+            "Seagrass Wrasse",
+            "Snowflake Moray",,
+            "Strawberry Crab",
             "Whitetail Dascyllus"
         ];
 
         // --- Pelagic Zone ---
         const defaultPelagic = [
+            "Anchovy",
+            "Cod",
             "Longtail Butterfly Ray",
             "Obscure Pufferfish",
             "Red Stingray",
+            "Sardine",
             "Tiger Puffer"
         ];
 
@@ -738,11 +815,14 @@
 
         // --- Deep Sea Zone ---
         const defaultDeepSea = [
+            "Neptune Lobster",
+            "Pink Spiny Lobster",
             "Smallscale Toothfish",
+            "Spiny Blind Lobster",
             "Spiny Hatchetfish"
         ];
 
-        // --- All Creatures ---
+        // --- All Creatures (not updated) ---
         // const defaultAquarium = [
             // "Army Ant",
             // "Aurora Swallowtail",
@@ -848,6 +928,7 @@
         let taskDefaults = {
             coldwater: defaultColdwater,
             warmwater: defaultWarmwater,
+            coolwater: defaultCoolwater,
             largefreshwater: defaultLargeFreshwater,
             intertidal: defaultIntertidal,
             coastalreef: defaultCoastalReef,
@@ -1019,6 +1100,7 @@
                 const types = [
                     'coldwater',
                     'warmwater',
+                    'coolwater',
                     'largefreshwater',
                     'intertidal',
                     'coastalreef',
@@ -1065,6 +1147,7 @@
             } else {
                 state.coldwater = createTasks(taskDefaults.coldwater);
                 state.warmwater = createTasks(taskDefaults.warmwater);
+                state.coolwater = createTasks(taskDefaults.coolwater);
                 state.largefreshwater = createTasks(taskDefaults.largefreshwater);
                 state.intertidal = createTasks(taskDefaults.intertidal);
                 state.coastalreef = createTasks(taskDefaults.coastalreef);
@@ -1090,6 +1173,7 @@
         function render() {
             renderList('coldwater');
             renderList('warmwater');
+            renderList('coolwater');
             renderList('largefreshwater');
             renderList('intertidal');
             renderList('coastalreef');
@@ -1125,6 +1209,7 @@
             const types = [
                 'coldwater',
                 'warmwater',
+                'coolwater',
                 'largefreshwater',
                 'intertidal',
                 'coastalreef',
@@ -1213,6 +1298,7 @@
             const titles = {
                 coldwater: 'Reset Watersize Zone?',
                 warmwater: 'Reset Warmwater Zone?',
+                coolwater: 'Reset Coolwater Zone?',
                 largefreshwater: 'Reset Large Freshwater Zone?',
                 intertidal: 'Reset Intertidal Zone?',
                 coastalreef: 'Reset Coastal Reef Zone?',
@@ -1338,6 +1424,7 @@
             const originalDefaults = {
                 coldwater: defaultColdwater,
                 warmwater: defaultWarmwater,
+                coolwater: defaultCoolwater,
                 largefreshwater: defaultLargeFreshwater,
                 intertidal: defaultIntertidal,
                 coastalreef: defaultCoastalReef,
