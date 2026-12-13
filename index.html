@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Petit Planet - Insects in Omni-Gallery</title>
+    <title>Petit Planet - Creatures in Omni-Gallery Aquarium</title>
     <style>
         :root {
             --bg-color: #101B2D;
@@ -316,8 +316,8 @@
 
     <div class="container">
         <header>
-            <h1>PP Omni-Gallery Insectarium</h1>
-            <p class="subtitle">Petit Planet Omni-Gallery - 3* Insects in Insectarium Checklist</p>
+            <h1>PP Omni-Gallery Aquarium</h1>
+            <p class="subtitle">Petit Planet Omni-Gallery - 3* Creatures in Aquarium Checklist</p>
             <div class="controls" style="justify-content: center; margin-top: 15px;">
                 <button class="btn-primary" onclick="openDefaultsEditor()">
                     Edit Default Tasks
@@ -325,179 +325,201 @@
             </div>
         </header>
 
-        <!-- Waterside Zone Section -->
+        <!-- Coldwater Zone Section -->
         <div class="section-card">
             <div class="section-header">
                 <div class="section-title">
-                    <h2>Waterside Zone</h2>
-                    <span id="waterside-counter" class="counter">0/0</span>
+                    <h2>Coldwater Zone</h2>
+                    <span id="coldwater-counter" class="counter">0/0</span>
                 </div>
                 <div class="controls">
-                    <button class="btn-outline" onclick="showResetModal('waterside')">Reset Progress</button>
+                    <button class="btn-outline" onclick="showResetModal('coldwater')">Reset Progress</button>
                 </div>
             </div>
 
-            <form class="add-task-form" onsubmit="handleAddTask(event, 'waterside')">
-                <input type="text" id="waterside-input" placeholder="Add insect..." required>
+            <form class="add-task-form" onsubmit="handleAddTask(event, 'coldwater')">
+                <input type="text" id="coldwater-input" placeholder="Add creature..." required>
                 <button type="submit" class="btn-primary">Add</button>
             </form>
 
-            <ul id="waterside-list" class="task-list">
-                <!-- Waterside Insects injected here -->
+            <ul id="coldwater-list" class="task-list">
+                <!-- Coldwater Creatures injected here -->
             </ul>
         </div>
 
-        <!-- Grotto Cave Zone Section -->
+        <!-- Warmwater Zone Section -->
                 <div class="section-card">
                     <div class="section-header">
                         <div class="section-title">
-                            <h2>Grotto Cave Zone</h2>
-                            <span id="grotto-counter" class="counter">0/0</span>
+                            <h2>Warmwater Zone</h2>
+                            <span id="warmwater-counter" class="counter">0/0</span>
                         </div>
                         <div class="controls">
-                            <button class="btn-outline" onclick="showResetModal('grotto')">Reset Progress</button>
+                            <button class="btn-outline" onclick="showResetModal('warmwater')">Reset Progress</button>
                         </div>
                     </div>
         
-                    <form class="add-task-form" onsubmit="handleAddTask(event, 'grotto')">
-                        <input type="text" id="grotto-input" placeholder="Add insect..." required>
+                    <form class="add-task-form" onsubmit="handleAddTask(event, 'warmwater')">
+                        <input type="text" id="warmwater-input" placeholder="Add creature..." required>
                         <button type="submit" class="btn-primary">Add</button>
                     </form>
         
-                    <ul id="grotto-list" class="task-list">
-                        <!-- Grotto Cave Insects injected here -->
+                    <ul id="warmwater-list" class="task-list">
+                        <!-- Warmwater Creatures injected here -->
                     </ul>
                 </div>
 
-        <!-- Isopod Cave Zone Section -->
+        <!-- Large Freshwater Zone Section -->
                 <div class="section-card">
                     <div class="section-header">
                         <div class="section-title">
-                            <h2>Isopod Cave Zone</h2>
-                            <span id="isopod-counter" class="counter">0/0</span>
+                            <h2>Large Freshwater Zone</h2>
+                            <span id="largefreshwater-counter" class="counter">0/0</span>
                         </div>
                         <div class="controls">
-                            <button class="btn-outline" onclick="showResetModal('isopod')">Reset Progress</button>
+                            <button class="btn-outline" onclick="showResetModal('largefreshwater')">Reset Progress</button>
                         </div>
                     </div>
         
-                    <form class="add-task-form" onsubmit="handleAddTask(event, 'isopod')">
-                        <input type="text" id="isopod-input" placeholder="Add insect..." required>
+                    <form class="add-task-form" onsubmit="handleAddTask(event, 'largefreshwater')">
+                        <input type="text" id="largefreshwater-input" placeholder="Add creature..." required>
                         <button type="submit" class="btn-primary">Add</button>
                     </form>
         
-                    <ul id="isopod-list" class="task-list">
-                        <!-- Isopod Cave Insects injected here -->
+                    <ul id="largefreshwater-list" class="task-list">
+                        <!-- Large Freshwater Creatures injected here -->
                     </ul>
                 </div>
 
-        <!-- Firefly Cave Zone Section -->
+        <!-- Intertidal Zone Section -->
                 <div class="section-card">
                     <div class="section-header">
                         <div class="section-title">
-                            <h2>Firefly Cave Zone</h2>
-                            <span id="firefly-counter" class="counter">0/0</span>
+                            <h2>Intertidal Zone</h2>
+                            <span id="intertidal-counter" class="counter">0/0</span>
                         </div>
                         <div class="controls">
-                            <button class="btn-outline" onclick="showResetModal('firefly')">Reset Progress</button>
+                            <button class="btn-outline" onclick="showResetModal('intertidal')">Reset Progress</button>
                         </div>
                     </div>
         
-                    <form class="add-task-form" onsubmit="handleAddTask(event, 'firefly')">
-                        <input type="text" id="firefly-input" placeholder="Add insect..." required>
+                    <form class="add-task-form" onsubmit="handleAddTask(event, 'intertidal')">
+                        <input type="text" id="intertidal-input" placeholder="Add creature..." required>
                         <button type="submit" class="btn-primary">Add</button>
                     </form>
         
-                    <ul id="firefly-list" class="task-list">
-                        <!-- Firefly Cave Insects injected here -->
+                    <ul id="intertidal-list" class="task-list">
+                        <!-- Intertidal Creatures injected here -->
                     </ul>
                 </div>
 
-        <!-- Forest Zone Section -->
+        <!-- Coastal Reef Zone Section -->
                 <div class="section-card">
                     <div class="section-header">
                         <div class="section-title">
-                            <h2>Forest Zone</h2>
-                            <span id="forest-counter" class="counter">0/0</span>
+                            <h2>Coastal Reef Zone</h2>
+                            <span id="coastalreef-counter" class="counter">0/0</span>
                         </div>
                         <div class="controls">
-                            <button class="btn-outline" onclick="showResetModal('forest')">Reset Progress</button>
+                            <button class="btn-outline" onclick="showResetModal('coastalreef')">Reset Progress</button>
                         </div>
                     </div>
         
-                    <form class="add-task-form" onsubmit="handleAddTask(event, 'forest')">
-                        <input type="text" id="forest-input" placeholder="Add insect..." required>
+                    <form class="add-task-form" onsubmit="handleAddTask(event, 'coastalreef')">
+                        <input type="text" id="coastalreef-input" placeholder="Add creature..." required>
                         <button type="submit" class="btn-primary">Add</button>
                     </form>
         
-                    <ul id="forest-list" class="task-list">
-                        <!-- Forest Insects injected here -->
+                    <ul id="coastalreef-list" class="task-list">
+                        <!-- Coastal Reef Creatures injected here -->
                     </ul>
                 </div>
 
-        <!-- Garden Zone Section -->
+        <!-- Coral Zone Section -->
                 <div class="section-card">
                     <div class="section-header">
                         <div class="section-title">
-                            <h2>Garden Zone</h2>
-                            <span id="garden-counter" class="counter">0/0</span>
+                            <h2>Coral Zone</h2>
+                            <span id="coral-counter" class="counter">0/0</span>
                         </div>
                         <div class="controls">
-                            <button class="btn-outline" onclick="showResetModal('garden')">Reset Progress</button>
+                            <button class="btn-outline" onclick="showResetModal('coral')">Reset Progress</button>
                         </div>
                     </div>
         
-                    <form class="add-task-form" onsubmit="handleAddTask(event, 'garden')">
-                        <input type="text" id="garden-input" placeholder="Add insect..." required>
+                    <form class="add-task-form" onsubmit="handleAddTask(event, 'coral')">
+                        <input type="text" id="coral-input" placeholder="Add creature..." required>
                         <button type="submit" class="btn-primary">Add</button>
                     </form>
         
-                    <ul id="garden-list" class="task-list">
-                        <!-- Garden Insects injected here -->
+                    <ul id="coral-list" class="task-list">
+                        <!-- Coral Creatures injected here -->
                     </ul>
                 </div>
 
-        <!-- Grassland Zone Section -->
+        <!-- Pelagic Zone Section -->
                 <div class="section-card">
                     <div class="section-header">
                         <div class="section-title">
-                            <h2>Grassland Zone</h2>
-                            <span id="grassland-counter" class="counter">0/0</span>
+                            <h2>Pelagic Zone</h2>
+                            <span id="pelagic-counter" class="counter">0/0</span>
                         </div>
                         <div class="controls">
-                            <button class="btn-outline" onclick="showResetModal('grassland')">Reset Progress</button>
+                            <button class="btn-outline" onclick="showResetModal('pelagic')">Reset Progress</button>
                         </div>
                     </div>
         
-                    <form class="add-task-form" onsubmit="handleAddTask(event, 'grassland')">
-                        <input type="text" id="grassland-input" placeholder="Add insect..." required>
+                    <form class="add-task-form" onsubmit="handleAddTask(event, 'pelagic')">
+                        <input type="text" id="pelagic-input" placeholder="Add creature..." required>
                         <button type="submit" class="btn-primary">Add</button>
                     </form>
         
-                    <ul id="grassland-list" class="task-list">
-                        <!-- Grassland Insects injected here -->
+                    <ul id="pelagic-list" class="task-list">
+                        <!-- Pelagic Creatures injected here -->
                     </ul>
                 </div>
 
-        <!-- Desert Zone Section -->
+        <!-- Large Saltwater Zone Section -->
                 <div class="section-card">
                     <div class="section-header">
                         <div class="section-title">
-                            <h2>Desert Zone</h2>
-                            <span id="desert-counter" class="counter">0/0</span>
+                            <h2>Large Saltwater Zone</h2>
+                            <span id="largesaltwater-counter" class="counter">0/0</span>
                         </div>
                         <div class="controls">
-                            <button class="btn-outline" onclick="showResetModal('desert')">Reset Progress</button>
+                            <button class="btn-outline" onclick="showResetModal('largesaltwater')">Reset Progress</button>
                         </div>
                     </div>
         
-                    <form class="add-task-form" onsubmit="handleAddTask(event, 'desert')">
-                        <input type="text" id="desert-input" placeholder="Add insect..." required>
+                    <form class="add-task-form" onsubmit="handleAddTask(event, 'largesaltwater')">
+                        <input type="text" id="largesaltwater-input" placeholder="Add creature..." required>
                         <button type="submit" class="btn-primary">Add</button>
                     </form>
         
-                    <ul id="desert-list" class="task-list">
-                        <!-- Desert Insects injected here -->
+                    <ul id="largesaltwater-list" class="task-list">
+                        <!-- Large Saltwater Creatures injected here -->
+                    </ul>
+                </div>
+
+                <!-- Deep Sea Zone Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <h2>Deep Sea Zone</h2>
+                            <span id="deepsea-counter" class="counter">0/0</span>
+                        </div>
+                        <div class="controls">
+                            <button class="btn-outline" onclick="showResetModal('deepsea')">Reset Progress</button>
+                        </div>
+                    </div>
+        
+                    <form class="add-task-form" onsubmit="handleAddTask(event, 'deepsea')">
+                        <input type="text" id="deepsea-input" placeholder="Add creature..." required>
+                        <button type="submit" class="btn-primary">Add</button>
+                    </form>
+        
+                    <ul id="deepsea-list" class="task-list">
+                        <!-- Deep Sea Creatures injected here -->
                     </ul>
                 </div>
 
@@ -528,15 +550,15 @@
                 onchange="loadDefaultsIntoEditor()"
                 style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 8px;"
             >
-                <option value="waterside">Waterside Zone</option>
-                <option value="grotto">Grotto Cave Zone</option>
-                <option value="isopod">Isopod Cave Zone</option>
-                <option value="firefly">Firefly Cave Zone</option>
-                <option value="forest">Forest Zone</option>
-                <option value="garden">Garden Zone</option>
-                <option value="grassland">Grassland Zone</option>
-                <option value="desert">Desert Zone</option>
-                <!-- <option value="insect">All Insects</option> -->
+                <option value="coldwater">Coldwater Zone</option>
+                <option value="warmwater">Warmwater Zone</option>
+                <option value="largefreshwater">Large Freshwater Zone</option>
+                <option value="intertidal">Intertidal Zone</option>
+                <option value="coastalreef">Coastal Reef Zone</option>
+                <option value="coral">Coral Zone</option>
+                <option value="pelagic">Pelagic Zone</option>
+                <option value="largesaltwater">Large Saltwater Zone</option>
+                <option value="deepsea">Deep Sea Zone</option>
             </select>
     
             <textarea
@@ -564,197 +586,164 @@
     <script>
         // --- State Management ---
         let state = {
-            waterside: [],
-            grotto: [],
-            isopod: [],
-            firefly: [],
-            forest: [],
-            garden: [],
-            grassland: [],
-            desert: []
-            // insect: []
+            coldwater: [],
+            warmwater: [],
+            largefreshwater: [],
+            intertidal: [],
+            coastalreef: [],
+            coral: [],
+            pelagic: [],
+            largesaltwater: [],
+            deepsea: []
             
         };
 
-        const STORAGE_KEY = 'ppinsect_routine_data';
+        const STORAGE_KEY = 'ppaquarium_routine_data';
 
-        // --- Waterside Zone ---
-        const defaultWaterside = [
-            "Banded Skimmer",
-            "Blue Dasher",
-            "Blue Riverdamselfly",
-            "Blushing Snail",
-            "Butterfly Dragonfly",
-            "Common Flangetail",
-            "Crimson Marsh Glider",
-            "Giant Land Snail",
-            "Scarlet Skimmer",
-            "Wandering Glider",
-            "White-Lipped Snail",
-            "White-Tailed Skimmer"
+        // --- Coldwater Zone ---
+        const defaultColdwater = [
+            "Cherry Salmon",
+            "Chum Salmon",
+            "Golden Rainbow Trout",
+            "Golden Trout",
+            "Goldfish",
+            "Rainbow Trout",
+            "Redmoon Snakehead",
+            "Yellow Dappled Koi"
         ];
 
-        // --- Grotto Cave Zone ---
-        const defaultGrotto = [
-            "Blizzard Leopard Gecko",
-            "Firefly",
-            "Giant Land Snail",
-            "Moon Moth"
+        // --- Warmwater Zone ---
+        const defaultWarmwater = [
+            "Black Carp",
+            "Black Tilapia",
+            "Blackfin Pearlfish",
+            "Bluegill",
+            "Calico Koi",
+            "Dwarf Snakehead",
+            "Eel Loach",
+            "Electric Yellow Cichlid",
+            "Fire Eel",
+            "Gold Leopard Dojo Loach",
+            "Golden Puffer",
+            "Golden Wonder Killifish",
+            "Grass Carp",
+            "Hooksnout Carp",
+            "Hummingbird Tetra",
+            "Light's Bitterling",
+            "Mosquitofish",
+            "Neon Tetra",
+            "Oscar",
+            "Phoenix Barb",
+            "Piranha",
+            "Rainbow Shiner",
+            "Red-Line Torpedo Barb",
+            "Red-Spotted Loach",
+            "Red-Striped Perch",
+            "Rice Fish",
+            "Ropefish",
+            "Rose Danio",
+            "Royal Tetra",
+            "Shadow Bass",
+            "Silver Pacu",
+            "Spined Loach",
+            "White Cloud Minnow",
+            "Zebrafish"
         ];
 
-        // --- Isopod Cave Zone ---
-        const defaultIsopod = [
-            "Army Ant",
-            "Candy Red Pill Millipede",
-            "Clown Isopod",
-            "Harvester Ant",
-            "Honeypot Ant",
-            "Odorous House Ant",
-            "Jupiter Isopod",
-            "Yeti Isopod"
+        // --- Large Freshwater Zone ---
+        const defaultLargeFreshwater = [
+            "Alligator Gar",
+            "Arapaima",
+            "Argus Snakehead",
+            "Giant Freshwater Stingray",
+            "Giant Snakehead",
+            "Kaluga",
+            "Speckled Peacock Bass"
         ];
 
-        // --- Firefly Cave Zone ---
-        const defaultFirefly = [
-            "Firefly",
-            "Rimmed Window Firefly",
-            "Snowy Window Firefly",
-            "Winter Firefly",
+        // --- Intertidal Zone ---
+        const defaultIntertidal = [
+            "Argus Spiny Lobster",
+            "Deep-Sea Coral Crab",
+            "Fire Urchin",
+            "Flat Rock Crab",
+            "Heart Cockle",
+            "Hermit Crab",
+            "Melo Melo",
+            "Neptune Lobster",
+            "Ornate Rock Lobster",
+            "Pearl Oyster",
+            "Red Egg Crab",
+            "Red Spiny Lobster",
+            "Red Spotted Porcelain Crab",
+            "Sea Urchin",
+            "Spiny Blind Lobster",
+            "Tiger Prawn",
+            "True Lobster",
+            "Tuxedo Sea Urchin"
         ];
 
-        // --- Forest Zone ---
-        const defaultForest = [
-            "Army Ant",
-            "Bombardier Beetle",
-            "Bumblebee",
-            "Common Red Stag Beetle",
-            "Corrugated Leaf Beetle",
-            "Dark Stag Beetle",
-            "Dung Beetle",
-            "Elephant Hawk Moth",
-            "Firefly",
-            "Forest Caterpillar Hunter",
-            "Ghostly Silkmoth",
-            "Giant Flower Beetle",
-            "Giant Hornet",
-            "Gold-Spotted Flower Chafer",
-            "Golden Emperor Moth",
-            "Goliath Beetle",
-            "Green Flat-Horned Leaf Beetle",
-            "Green Tortoise Beetle",
-            "Ground Beetle",
-            "Harvester Ant",
-            "Honeypot Ant",
-            "Indigo Beetle",
-            "Jewel Beetle",
-            "Kabuto Beetle",
-            "Mantis",
-            "Milu Stag Beetle",
-            "Moon Moth",
-            "Oleander Hawk Moth",
-            "Red-Necked Longhorn Beetle",
-            "Rimmed Window Firefly",
-            "Savagei Stag Beetle",
-            "Satin Moth",
-            "Silk Moth",
-            "Six-Spot Ground Beetle",
-            "Snowy Window Firefly",
-            "Spotted Lanternfly",
-            "Squeaking Silkmoth",
-            "Swallowtail Moth",
-            "Thorn Bug",
-            "Three-Lined Ground Beetle",
-            "Treehopper",
-            "Unicolored Scarab Beetle",
-            "Walking Stick",
-            "White Scarab Beetle",
-            "Winter Firefly",
-            "Woolly Aphid",
-            "Yellow-Spotted Millipede"
+        // --- Coastal Reef Zone ---
+        const defaultCoastalReef = [
+            "Anchovy",
+            "Barred Spinefoot",
+            "Bay Salmon",
+            "Blackspot Tuskfish",
+            "Blue Blanquillo",
+            "Cod",
+            "Four-Line Wrasse",
+            "Golden Pinecone Fish",
+            "Golden Threadfin Bream",
+            "Large Yellow Croaker",
+            "Leatherjacket Fish",
+            "Red Hind",
+            "Seagrass Wrasse",
+            "Silver Pomfret",
+            "Yellowfin Seabream"
         ];
 
-        // --- Garden Zone ---
-        const defaultGarden = [
-            "Aurora Swallowtail",
-            "Azure Metallic Hedge Blue",
-            "Black Chafer Beetle",
-            "Cape Honey Bee",
-            "Citrus Swallowtail",
-            "Coffee Clearwing Moth",
-            "Common Bluebottle",
-            "Common Mapwing",
-            "Common Tiger",
-            "Common Yellow Swallowtail",
-            "Constable Butterfly",
-            "Crimson Tip",
-            "Empress Butterfly",
-            "Five-Bar Swordtail",
-            "Great Purple Hairstreak",
-            "Green-Banded Urania",
-            "Guava Skipper",
-            "Helena Morpho",
-            "Honey Bee",
-            "Hummingbird Hawkmoth",
-            "Jade Baron",
-            "Leaf-Cutter Bee",
-            "Long-Tailed Blue",
-            "Orange-Tip",
-            "Orchid Mantis",
-            "Owl Butterfly",
-            "Pale Grass Blue",
-            "Peacock Pansy",
-            "Pink-Spotted Ladybug",
-            "Purple Emperor",
-            "Redbase Jezebel",
-            "Scarlet Jezebel",
-            "Seven-Spotted Ladybug",
-            "Silver-Spotted Skipper",
-            "Sixbar Swordtail",
-            "Small Tortoiseshell",
-            "Spotless Ladybug",
-            "Sunset Moth",
-            "Violet Carpenter Bee"
+        // --- Coral Zone ---
+        const defaultCoral = [
+            "Black-Saddled Coral Grouper",
+            "Blue Tang",
+            "Blue Trim Parrotfish",
+            "Canary Wrasse",
+            "Clownfish",
+            "Emperor Angelfish",
+            "Gray Angelfish",
+            "Half-And-Half Chromis",
+            "Leopard Coral Grouper",
+            "Orangeback Fairy-Wrasse",
+            "Pink Square Anthias",
+            "Red-Breasted Wrasse",
+            "Regal Tang",
+            "Royal Angelfish",
+            "Snowflake Moray",
+            "Whitetail Dascyllus"
         ];
 
-        // --- Grassland Zone ---
-        const defaultGrassland = [
-            "Army Ant",
-            "Black Chafer Beetle",
-            "Bombardier Beetle",
-            "Bumblebee",
-            "Dark Bee",
-            "Dung Beetle",
-            "Forest Caterpillar Hunter",
-            "Giant Hornet",
-            "Giant Land Snail",
-            "Ground Beetle",
-            "Harvester Ant",
-            "Honeypot Ant",
-            "Leopard Gecko",
-            "Mantis",
-            "Metallic Comb-Clawed Beetle",
-            "Morgan's Sphinx Moth",
-            "Six-Spot Ground Beetle",
-            "Spider Wasp",
-            "Three-Lined Ground Beetle",
-            "Woolly Aphid",
-            "Yellow-Headed Yellowjacket",
-            "Yellow-Spotted Millipede"
+        // --- Pelagic Zone ---
+        const defaultPelagic = [
+            "Longtail Butterfly Ray",
+            "Obscure Pufferfish",
+            "Red Stingray",
+            "Tiger Puffer"
         ];
 
-        // --- Desert Zone ---
-        const defaultDesert = [
-            "Dung Beetle",
-            "Goliath Beetle",
-            "Guava Skipper",
-            "Owl Butterfly",
-            "Six-Spot Ground Beetle",
-            "Unicolored Scarab Beetle",
-            "White Scarab Beetle",
+        // --- Large Saltwater Zone ---
+        const defaultLargeSaltwater = [
+            "Giant Bluefin Tuna",
+            "Ocean Sunfish"
         ];
 
-        // --- All Insects ---
-        // const defaultInsect = [
+        // --- Deep Sea Zone ---
+        const defaultDeepSea = [
+            "Smallscale Toothfish",
+            "Spiny Hatchetfish"
+        ];
+
+        // --- All Creatures ---
+        // const defaultAquarium = [
             // "Army Ant",
             // "Aurora Swallowtail",
             // "Azure Metallic Hedge Blue",
@@ -769,7 +758,7 @@
             // "Butterfly Dragonfly",
             // "Candy Red Pill Millipede",
             // "Cape Honey Bee",
-            // "Clown Isopod",
+            // "Clown Large Freshwater",
             // "Coffee Clearwing Moth",
             // "Common Bluebottle",
             // "Common Flangetail",
@@ -786,9 +775,9 @@
             // "Dung Beetle",
             // "Elephant Hawk Moth",
             // "Empress Butterfly",
-            // "Firefly",
+            // "Intertidal",
             // "Five-Bar Swordtail",
-            // "Forest Caterpillar Hunter",
+            // "Coastal Reef Caterpillar Hunter",
             // "Ghostly Silkmoth",
             // "Giant Flower Beetle",
             // "Giant Helicopter Damselfly",
@@ -811,7 +800,7 @@
             // "Indigo Beetle",
             // "Jade Baron",
             // "Jewel Beetle",
-            // "Jupiter Isopod",
+            // "Jupiter Large Freshwater",
             // "Kabuto Beetle",
             // "Leopard Gecko",
             // "Mantis",
@@ -828,7 +817,7 @@
             // "Red False Acraea",
             // "Red-Necked Longhorn Beetle",
             // "Redbase Jezebel",
-            // "Rimmed Window Firefly",
+            // "Rimmed Window Intertidal",
             // "Rosalia Longhorn Beetle",
             // "Satin Moth",
             // "Savagei Stag Beetle",
@@ -837,7 +826,7 @@
             // "Six-Spot Ground Beetle",
             // "Sixbar Swordtail",
             // "Small Tortoiseshell",
-            // "Snowy Window Firefly",
+            // "Snowy Window Intertidal",
             // "Spider Wasp",
             // "Spotless Ladybug",
             // "Squeaking Silkmoth",
@@ -850,21 +839,22 @@
             // "White-Lipped Snail",
             // "Woolly Aphid",
             // "Yellow-Headed Yellowjacket",
-            // "Yeti Isopod"
+            // "Yeti Large Freshwater"
         // ];
 
         // --- Default Task Templates ---
-        const DEFAULTS_KEY = 'ppinsects_routine_defaults';
+        const DEFAULTS_KEY = 'ppaquarium_routine_defaults';
         
         let taskDefaults = {
-            waterside: defaultWaterside,
-            grotto: defaultGrotto,
-            isopod: defaultIsopod,
-            firefly: defaultFirefly,
-            forest: defaultForest,
-            garden: defaultGarden,
-            grassland: defaultGrassland,
-            desert: defaultDesert
+            coldwater: defaultColdwater,
+            warmwater: defaultWarmwater,
+            largefreshwater: defaultLargeFreshwater,
+            intertidal: defaultIntertidal,
+            coastalreef: defaultCoastalReef,
+            coral: defaultCoral,
+            pelagic: defaultPelagic,
+            largesaltwater: defaultLargeSaltwater,
+            deepsea: defaultDeepSea
         };
         
         function loadTaskDefaults() {
@@ -894,7 +884,7 @@
         }
 
         // --- Automatic Reset System ---
-        // const RESET_KEY = 'ppinsects_routine_reset_dates';
+        // const RESET_KEY = 'ppaquarium_routine_reset_dates';
         
         // function getLocalDateString(date = new Date()) {
         //     const year = date.getFullYear();
@@ -1027,14 +1017,15 @@
         
                 // Make sure all categories exist
                 const types = [
-                    'waterside',
-                    'grotto',
-                    'isopod',
-                    'firefly',
-                    'forest',
-                    'garden',
-                    'grassland',
-                    'desert'
+                    'coldwater',
+                    'warmwater',
+                    'largefreshwater',
+                    'intertidal',
+                    'coastalreef',
+                    'coral',
+                    'pelagic',
+                    'largesaltwater',
+                    'deepsea'
                 ];
         
                 types.forEach(type => {
@@ -1051,7 +1042,7 @@
                         }
                     });
 
-                    // Add newly introduced default insects without
+                    // Add newly introduced default creatures without
                     // affecting existing completion progress
                     taskDefaults[type].forEach(text => {
                         const alreadyExists = state[type].some(
@@ -1072,14 +1063,15 @@
                 saveState();
         
             } else {
-                state.waterside = createTasks(taskDefaults.waterside);
-                state.grotto = createTasks(taskDefaults.grotto);
-                state.isopod = createTasks(taskDefaults.isopod);
-                state.firefly = createTasks(taskDefaults.firefly);
-                state.forest = createTasks(taskDefaults.forest);
-                state.garden = createTasks(taskDefaults.garden);
-                state.grassland = createTasks(taskDefaults.grassland);
-                state.desert = createTasks(taskDefaults.desert);
+                state.coldwater = createTasks(taskDefaults.coldwater);
+                state.warmwater = createTasks(taskDefaults.warmwater);
+                state.largefreshwater = createTasks(taskDefaults.largefreshwater);
+                state.intertidal = createTasks(taskDefaults.intertidal);
+                state.coastalreef = createTasks(taskDefaults.coastalreef);
+                state.coral = createTasks(taskDefaults.coral);
+                state.pelagic = createTasks(taskDefaults.pelagic);
+                state.largesaltwater = createTasks(taskDefaults.largesaltwater);
+                state.deepsea= createTasks(taskDefaults.deepsea)
         
                 saveState();
             }
@@ -1096,14 +1088,15 @@
         }
 
         function render() {
-            renderList('waterside');
-            renderList('grotto');
-            renderList('isopod');
-            renderList('firefly');
-            renderList('forest');
-            renderList('garden');
-            renderList('grassland');
-            renderList('desert');
+            renderList('coldwater');
+            renderList('warmwater');
+            renderList('largefreshwater');
+            renderList('intertidal');
+            renderList('coastalreef');
+            renderList('coral');
+            renderList('pelagic');
+            renderList('largesaltwater');
+            renderList('deepsea');
         
             updateCounters();
         }
@@ -1130,14 +1123,15 @@
 
         function updateCounters() {
             const types = [
-                'waterside',
-                'grotto',
-                'isopod',
-                'firefly',
-                'forest',
-                'garden',
-                'grassland',
-                'desert'
+                'coldwater',
+                'warmwater',
+                'largefreshwater',
+                'intertidal',
+                'coastalreef',
+                'coral',
+                'pelagic',
+                'largesaltwater',
+                'deepsea'
             ];
         
             types.forEach(type => {
@@ -1217,14 +1211,15 @@
 
         window.showResetModal = function(type) {
             const titles = {
-                waterside: 'Reset Watersize Zone?',
-                grotto: 'Reset Grotto Cave Zone?',
-                isopod: 'Reset Isopod Cave Zone?',
-                firefly: 'Reset Firefly Cave Zone?',
-                forest: 'Reset Forest Zone?',
-                garden: 'Reset Garden Zone?',
-                grassland: 'Reset Grassland Zone?',
-                desert: 'Reset Desert Zone?'
+                coldwater: 'Reset Watersize Zone?',
+                warmwater: 'Reset Warmwater Zone?',
+                largefreshwater: 'Reset Large Freshwater Zone?',
+                intertidal: 'Reset Intertidal Zone?',
+                coastalreef: 'Reset Coastal Reef Zone?',
+                coral: 'Reset Coral Zone?',
+                pelagic: 'Reset Pelagic Zone?',
+                largesaltwater: 'Reset Large Saltwater Zone?',
+                deepsea: 'Reset Deep Sea Zone?'
             };
         
             const title = titles[type] || 'Reset Progress?';
@@ -1341,14 +1336,15 @@
             }
 
             const originalDefaults = {
-                waterside: defaultWaterside,
-                grotto: defaultGrotto,
-                isopod: defaultIsopod,
-                firefly: defaultFirefly,
-                forest: defaultForest,
-                garden: defaultGarden,
-                grassland: defaultGrassland,
-                desert: defaultDesert
+                coldwater: defaultColdwater,
+                warmwater: defaultWarmwater,
+                largefreshwater: defaultLargeFreshwater,
+                intertidal: defaultIntertidal,
+                coastalreef: defaultCoastalReef,
+                coral: defaultCoral,
+                pelagic: defaultPelagic,
+                largesaltwater: defaultLargeSaltwater,
+                deepsea: defaultDeepSea
             };
 
             taskDefaults[type] = [...originalDefaults[type]];
